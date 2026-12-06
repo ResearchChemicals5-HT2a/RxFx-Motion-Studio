@@ -21,8 +21,9 @@ export const AccountabilityMatrix:React.FC = () => {
   const {width,height} = useVideoConfig();
   const vertical = height > width;
   const introOut = 1-fade(frame,76,14);
-  const gridOpacity = fade(frame,90,34)*(1-fade(frame,795,30));
-  const closingOpacity = fade(frame,809,32);
+  // Keep the complete matrix visible through 27 seconds, then crossfade.
+  const gridOpacity = fade(frame,90,34)*(1-fade(frame,810,20));
+  const closingOpacity = fade(frame,810,20);
   const intro = frame < 90;
   return (
     <AbsoluteFill style={{backgroundColor:C.bg,fontFamily:'Arial, Helvetica, sans-serif',color:C.text,overflow:'hidden'}}>
@@ -41,7 +42,8 @@ export const AccountabilityMatrix:React.FC = () => {
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gridTemplateRows:'1fr 1fr',gap:vertical?15:18,height:'100%'}}>
           {quadrants.map(q=>{
             const activated=fade(frame,q.start,25);
-            const highlighted=frame>=q.start&&frame<q.start+80;
+            // Each teaching section lasts four seconds (120 frames at 30 fps).
+            const highlighted=frame>=q.start&&frame<q.start+120;
             return (
               <div key={q.title} style={{background:C.panel,border:`3px solid ${highlighted?q.color:'#36516A'}`,
                 boxShadow:highlighted?`0 0 35px ${q.color}66`:'none',borderRadius:22,

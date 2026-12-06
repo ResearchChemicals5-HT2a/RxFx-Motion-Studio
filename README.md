@@ -20,14 +20,14 @@ npm run verify
 
 The standard output is `out/accountability-matrix.mp4` (1920×1080, 30 fps). A vertical version can be created with `npm run render:vertical`.
 
-The project is currently a source-code scaffold, not a completed verified export. See `docs/PRODUCTION.md` for storyboard and quality gates.
+See `docs/PRODUCTION.md` for storyboard and quality gates.
 
 ## Structure
 
 - `src/AccountabilityMatrix.tsx` — frame-based animated matrix
 - `src/Root.tsx` — Remotion composition definitions
 - `AGENTS.md` — coding-agent instructions for Codex
-- `scripts/verify-export.sh` — media decode validation
+- `scripts/verify-export.mjs` — cross-platform format and full decode validation
 - `docs/PRODUCTION.md` — production and QA brief
 
 The presentation is an educational conceptual framework, **not a clinically validated assessment**. The first video is silent; adding voiceover and audio licensing is a separate production step.

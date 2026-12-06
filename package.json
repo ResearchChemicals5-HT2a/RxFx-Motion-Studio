@@ -6,13 +6,14 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
-    "render": "remotion render src/index.ts AccountabilityMatrix out/accountability-matrix.mp4 --codec h264 --pixel-format yuv420p",
-    "render:vertical": "remotion render src/index.ts AccountabilityMatrixVertical out/accountability-matrix-vertical.mp4 --codec h264 --pixel-format yuv420p",
-    "verify": "bash scripts/verify-export.sh out/accountability-matrix.mp4"
+    "render": "remotion render src/index.ts AccountabilityMatrix out/accountability-matrix.mp4 --codec h264 --pixel-format yuv420p --image-format png --color-space bt709",
+    "render:vertical": "remotion render src/index.ts AccountabilityMatrixVertical out/accountability-matrix-vertical.mp4 --codec h264 --pixel-format yuv420p --image-format png --color-space bt709",
+    "verify": "node scripts/verify-export.mjs",
+    "build": "remotion bundle src/index.ts"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.0",
-    "remotion": "^4.0.0",
+    "@remotion/cli": "4.0.548",
+    "remotion": "4.0.548",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -20,5 +21,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
